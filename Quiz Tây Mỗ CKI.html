@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}</style></head><body>
+<title>Quiz Tây Mỗ CKI</title>
+<meta name="claude:search" content="Game trắc nghiệm tiếng Anh lớp 7 kiểu đố vui trên lớp, 31 câu đọc hiểu và điền từ. Học sinh nhập tên, chọn đáp án màu, xem giải thích ngay sau mỗi câu, nhận điểm và xem lại câu sai.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2a1052;--panel:#3d1b70;--ink:#fff;--soft:#cdb9ee;--gold:#ffd23f;--dark:#241046;--paper:#fff;
+--a:#c9344c;--b:#1f66c2;--c:#a86a00;--d:#207a49;--ok:#1f9d57;--no:#d6334c;--disp:'Baloo 2',system-ui,sans-serif;--body:'Be Vietnam Pro',system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+main{max-width:760px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--disp);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:2.4rem}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.center{text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center}
+.start{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px}
+input{padding:14px;border-radius:12px;border:0;text-align:center;font-size:1.15rem;background:var(--paper);color:var(--dark)}
+.go{background:var(--gold);color:var(--dark);font-family:var(--disp);font-weight:800;font-size:1.3rem;padding:10px 24px;box-shadow:0 5px 0 #b38c00}
+.soft{color:var(--soft);margin:0}
+.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--panel);border-radius:9px;margin:8px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+details{background:var(--panel);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600}
+.passage{max-height:34vh;overflow:auto;margin-top:8px;white-space:pre-line}
+mark{background:var(--gold);color:var(--dark);border-radius:4px;padding:0 4px;font-weight:600}
+.q{background:var(--paper);color:var(--dark);border-radius:14px;padding:22px 16px;text-align:center;font-size:1.2rem;font-weight:600;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{color:#fff;min-height:84px;padding:12px;font-weight:600;font-size:1.05rem;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25);overflow-wrap:anywhere}
+.opt:disabled{cursor:default;opacity:.35}
+.opt.right{opacity:1;background:var(--ok)!important;outline:4px solid #fff}
+.opt.wrong{opacity:1;background:var(--no)!important}
+.fb{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:14px;font-weight:600}
+.ex{flex-basis:100%;order:3;margin:0;background:var(--panel);border-left:5px solid var(--gold);border-radius:12px;padding:10px 14px;font-weight:400}
+.score{font-family:var(--disp);font-size:4.5rem;font-weight:800;color:var(--gold);line-height:1}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.stats div{background:var(--panel);border-radius:12px;padding:10px 18px;min-width:120px}
+.stats b{display:block;font-size:1.5rem;font-family:var(--disp)}
+.rev{background:var(--paper);color:var(--dark);border-radius:12px;padding:14px;margin-top:10px}
+.rev p{margin:4px 0}
+.rev small{font-weight:600;opacity:.7}
+@media(max-width:480px){.opts{grid-template-columns:1fr}.opt{min-height:60px}h1{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<main id="app"></main>
+<script>
+const P=[
+{t:"Ex8. Bun cha",x:`Pho might be Vietnam’s (1) famous dish, but bun cha is the top choice when it comes to lunchtime in Hanoi. It doesn’t matter if you eat bun cha in a restaurant or a small cart on the street, you (2) served by a plate of vermicelli (bun), a bowl of broth with grilled pork and a (3). The vermicelli and fresh herbs are pretty common in a Vietnamese restaurant. The broth and the pork are the ones that make this dish (4). Bun cha sets often come with the delicious nem cua be – (5). Still not convinced? It’s what Obama ate during his night (6) with Bourdain.`},
+{t:"Ex9. Trinh Cong Son",x:`I’m sure that you have heard the name Trinh Cong Son many times. He was one of the most famous (1) and songwriters of Viet Nam in the 20th century. He was born in 1939 in Dak Lak Province. As a child he grew up in Hue. Later he went to Sai Gon to study. He began to (2) songs and became well-known in 1958. He (3) all his life. He wrote about 600 songs in all. Among his best songs are Noi Vong Tay Lon (Circle of Unity), Ha trang (White Summer) and Cat bui (Dust). His (4) are mostly about love, human condition, and nature. He died in Ho Chi Minh City in 2001. His songs remain (5) among the Vietnamese all over the world today. Many have been translated into English, French, Japanese, and (6).`},
+{t:"Ex10. Mai’s hobby",x:`Hi. My name's Mai. I am a student (1) a secondary school in Lang Son. My friends often say I have an unusual hobby. I have a little notebook. I always have it with me. I try to fill one page a day. Can you guess (2) I fill in each page of my notebook? Well, it is (3). Sometimes I (4), like fruit - all kinds of fruits, you know? Or colour, or clothes, or things and the shops where you buy them. I have (5) grammar pages where I write irregular verbs, or a page for prepositions. I think prepositions are difficult, you know - on Sunday, in the morning, listen to a concert - but you say phone someone. In Vietnamese, we say phone to someone. Do you think my hobby is unusual? Do you have any favourite hobby? Please (6) it with me!`},
+{t:"Ex11. Sticky Rice Cake",x:`"Chung" cake (Sticky Rice Cake) is a traditional dish of Vietnamese. The taste of "Chung" cake has become the taste of Tet holiday in Vietnam. Legend has it that King Hung VI chose the next king by asking each of his princes to offer him a dish and he would give the throne to the son who could satisfy him. The main ingredients to make “chung” cake are: sticky rice, green bean, fatty pork, black pepper and salt. First, sticky rice and green bean are dipped in water till expanded. Fatty pork is mixed with black pepper. Vietnamese use “dong” leaves (Phrynium planetarium) to wrap them all inside. “Chung” cake then will be boiled in a large pot for about 10 hours or more. The process of making “chung” cake is time-consuming and quite difficult. However, Vietnamese people don’t mind about them because in their concept, this is a good chance for all family to gather and make it together.`},
+{t:"Ex12. Colours",x:`Artists use colour to create patterns. Colour can also show different moods. Bright colours make us feel happy and energetic. Dark colours make us feel calm or sad.
+The primary colours are red, yellow, and blue. They are the colours that can be mixed together to make different colours. Mixing two primary colours makes a secondary colour. The secondary colours are orange, green, and violet. Orange is made by mixing yellow and red. Green is made by mixing yellow and blue. Violet is made by mixing red and blue. Intermediate colours can be made by mixing two primary colours and a secondary colour together. Some intermediate colours are blue violet and red orange. Black, white, and gray are special colours. They are called neutral colours.
+Colours have been organised into a colour wheel. It shows the three primary colours, the three secondary colours, and the six intermediate colours. Artists use the colour wheel to help them know which colours they want to use together.
+primary: cơ bản · secondary: thứ cấp · intermediate: trung gian · neutral: trung tính`}];
+// mỗi câu điền từ: [đáp án ĐÚNG đứng đầu, ...đáp án sai]
+const gaps=[
+[["most","the most","best","the best"],["will be","will have","had","will do"],["basket of fresh herbs","bottle of fresh herbs","pot of fresh herbs","bar of fresh herbs"],["unique","simple","comfort","specially"],["fried crab spring rolls","crab fried spring rolls","spring rolls crab fried","spring crab fried rolls"],["out","in","towards","along"]],
+[["musicians","painters","dancers","actors"],["write","act","draw","dance"],["continued to compose music","to continued compose music","compose music continued to","compose continued to music"],["songs","poems","paintings","novels"],["all of these words","popular","famous","well-known"],["other languages","other cultures","other countries","other dialects"]],
+[["at","into","on","to"],["what","which","when","who"],["English words","English letters","English lines","English phrases"],["put words in groups","put groups words in","in put groups words","groups in put words"],["some","any","a","an"],["share","tell","talk","say"]]];
+// giải thích cho từng câu điền từ (cùng thứ tự với gaps)
+const gapE=[
+["Tính từ dài “famous” thì so sánh nhất là “most famous”. Trước đó đã có “Vietnam’s” (sở hữu cách) nên không dùng thêm “the”.",
+"Đây là câu bị động ở tương lai: will be + V3 (served). “You” là người được phục vụ nên phải dùng bị động.",
+"Câu sau nhắc “fresh herbs” (rau thơm) nên chỗ trống là “a basket of fresh herbs” – một rổ rau thơm, cách nói quen thuộc khi ăn bún chả.",
+"Make + tân ngữ + tính từ: “make this dish unique” = làm món này trở nên độc đáo. “Specially” là trạng từ, “comfort” là danh từ nên không đúng.",
+"Nem cua bể là “crab spring rolls”, thêm “fried” (chiên) đứng trước: fried crab spring rolls. Các cách sắp xếp còn lại sai trật tự từ.",
+"“Night out” nghĩa là buổi tối đi chơi ngoài, nên “his night out with Bourdain” là đúng."],
+["“Musicians and songwriters”: nhạc sĩ và người sáng tác ca khúc, cùng lĩnh vực âm nhạc. Painters, dancers, actors không liên quan tới việc viết nhạc.",
+"Begin to + động từ nguyên mẫu. Ông bắt đầu “write songs” (viết ca khúc). Act, draw, dance không đi với “songs”.",
+"Continue to + động từ nguyên mẫu: “continued to compose music” (tiếp tục sáng tác nhạc cả đời). Các đáp án khác sai trật tự từ.",
+"Câu sau liệt kê tên các bài hát và nói “His songs…”, nên chỗ trống là “songs”. Ông là nhạc sĩ, không phải họa sĩ hay tiểu thuyết gia.",
+"Popular, famous và well-known đều nghĩa là nổi tiếng/được yêu thích, đều hợp ngữ cảnh nên đáp án đúng là “all of these words”.",
+"Ví dụ tiếng Anh, Pháp, Nhật rồi đến “other languages” (các ngôn ngữ khác). Dịch bài hát thì dịch sang ngôn ngữ, không phải văn hóa hay quốc gia."],
+["Student at a school: dùng giới từ “at” để chỉ nơi học. “On, into, to” không đi với “student … a school”.",
+"“Guess what I fill in…” – what = cái gì (đoán nội dung). “Which” chỉ dùng khi có sẵn vài lựa chọn; “who, when” không hợp nghĩa.",
+"Mai ghi vào sổ các từ như irregular verbs, prepositions, nên câu trả lời là “English words” (từ tiếng Anh).",
+"Put words in groups = xếp các từ vào nhóm, sau đó ví dụ “fruit – all kinds of fruits”. Các đáp án khác sai trật tự từ.",
+"Sau chỗ trống là “grammar pages” (danh từ số nhiều đếm được) nên dùng “some”. “A/an” chỉ đi với số ít, “any” dùng trong câu phủ định hoặc nghi vấn.",
+"Share it with me = chia sẻ với mình. “Tell/talk/say” không đi trực tiếp với “it with me” theo nghĩa này."]];
+const Q=[];
+gaps.forEach((g,p)=>g.forEach((o,i)=>Q.push({p,gap:i+1,q:`Chọn từ/cụm từ cho chỗ trống (${i+1})`,o,e:gapE[p][i]})));
+// câu đọc hiểu: [bài, câu hỏi, giải thích, đáp án ĐÚNG, ...đáp án sai]
+[
+[3,"What is the traditional dish of Vietnamese?","Đoạn đầu viết: “Chung” cake (Sticky Rice Cake) is a traditional dish. Đây là hai tên của cùng một món, nên đáp án là cả hai.","Both “Chung” cake and Sticky Rice Cake","“Chung” cake only","Sticky Rice Cake only","Rice Cake"],
+[3,"What are the main ingredients to make “chung” cake?","Đoạn văn liệt kê: sticky rice, green bean, fatty pork, black pepper and salt. Các đáp án kia sai “sugar” hoặc “red bean”.","sticky rice, green bean, fatty pork, black pepper and salt","sticky rice, green bean, fatty pork, black pepper and sugar","sticky rice, red bean, fatty pork, black pepper and sugar","sticky rice, red bean, fatty pork, black pepper and salt"],
+[3,"What do Vietnamese people use to wrap “chung” cake?","Bài viết: Vietnamese use “dong” leaves (Phrynium planetarium) to wrap them all inside, tức là lá dong, không phải lá chuối hay lá sen.","Phrynium planetarium","banana leaves","lotus leaves","paper"],
+[3,"How is the process of making “chung” cake?","Câu trong bài: The process of making “chung” cake is time-consuming and quite difficult – quá trình này tốn nhiều thời gian.","time-consuming","easy","funny","unimportant"],
+[3,"The word “time-consuming” is closest in meaning to:","Time-consuming = tốn thời gian (time + consume), tức “taking a lot of time”.","taking a lot of time","very enjoyable","inexpensive","very quick"],
+[3,"The word “difficult” is opposite in meaning to:","Difficult (khó) trái nghĩa với simple/easy (đơn giản, dễ).","simple","dangerous","traditional","expensive"],
+[4,"What is the passage mainly about?","Bài nói về vai trò của màu sắc, các nhóm màu và bánh xe màu, tức là những thông tin cơ bản về màu sắc. Các đáp án khác chỉ là một phần nhỏ của bài.","Some basic information about colour","Primary, secondary and intermediate colours","The ways to mix colours","Colour and its effects on our mood"],
+[4,"Which is the correct way to make red orange from the three primary colours?","Red orange là màu trung gian: trộn hai màu cơ bản thành màu thứ cấp (red + yellow = orange), rồi trộn tiếp với một màu cơ bản (red).","Mix red and yellow, then mix the new colour with red","Mix yellow and blue, then mix the new colour with red","Mix red and blue, then mix the new colour with yellow","Mix the three primary colours"],
+[4,"According to the passage, white is a ______.","Bài viết: Black, white, and gray are special colours. They are called neutral colours. Vậy white vừa là special colour vừa là neutral colour.","both a special colour and a neutral colour","special colour only","neutral colour only","none of these"],
+[4,"Which of the following can’t be found in the colour wheel?","Bánh xe màu chỉ có màu cơ bản, thứ cấp và trung gian. Black là màu trung tính (neutral) nên không có trong đó.","Black","Red orange","Green","Yellow"],
+[4,"We can learn from the passage that ______.","Bánh xe màu có 3 màu cơ bản + 3 màu thứ cấp + 6 màu trung gian = 12 màu.","the colour wheel has 12 colours","happy and energetic people like bright colours","we can mix different colours to make the primary colours","artists are the best ones to know and use colour"],
+[4,"The word “energetic” is closest in meaning to:","Energetic = tràn đầy năng lượng, gần nghĩa với “active” (năng động).","active","bored","tired","quiet"],
+[4,"The word “calm” is opposite in meaning to:","Calm = bình tĩnh, yên lặng. Trái nghĩa là “excited” (hào hứng, kích động). Peaceful, relaxed, quiet đều gần nghĩa với calm.","excited","peaceful","relaxed","quiet"]
+].forEach(([p,q,e,...o])=>Q.push({p,q,e,o}));
+
+const app=document.getElementById('app');
+let name='',i=0,pts=0,streak=0,best=0,wrong=[],t0=0;
+const el=h=>{app.innerHTML=h;window.scrollTo(0,0)};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+let ac;
+function beep(ok){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+o.frequency.setValueAtTime(ok?660:220,ac.currentTime);if(ok)o.frequency.setValueAtTime(990,ac.currentTime+.1);
+g.gain.setValueAtTime(.12,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.35);o.start();o.stop(ac.currentTime+.35)}catch(e){}}
+
+function home(){
+el(`<div class="center"><h1>Quiz Tây Mỗ CKI</h1><p class="soft">${Q.length} câu · 5 bài đọc (Ex8 – Ex12). Trả lời đúng và nhanh để được nhiều điểm.</p>
+<div class="start"><input id="name" placeholder="Nhập họ tên của em" aria-label="Họ tên" maxlength="40" autocomplete="off"><button type="button" class="go" id="go">Bắt đầu</button><p class="soft" id="err" role="alert"></p></div></div>`);
+const n=document.getElementById('name');n.value=name;
+const start=()=>{if(!n.value.trim()){document.getElementById('err').textContent='Em hãy nhập tên trước nhé.';n.focus();return}name=n.value.trim();i=pts=streak=best=0;wrong=[];ask()};
+document.getElementById('go').onclick=start;
+n.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)start()}}
+
+function ask(){
+const x=Q[i],p=P[x.p],text=x.gap?esc(p.x).replace(`(${x.gap})`,`<mark id="cur">(${x.gap}) ______</mark>`):esc(p.x);
+el(`<div class="hud"><span>${esc(name)}</span><span>Câu ${i+1}/${Q.length}</span><span>⭐ <span id="pts">${pts}</span> · 🔥 <span id="st">${streak}</span></span></div>
+<div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+<details open><summary>${p.t}</summary><div class="passage" id="ps">${text}</div></details>
+<div class="q">${x.q}</div><div class="opts"></div><div class="fb" aria-live="polite"></div>`);
+const cur=document.getElementById('cur'),ps=document.getElementById('ps');
+if(cur)ps.scrollTop=cur.getBoundingClientRect().top-ps.getBoundingClientRect().top-40;
+const box=app.querySelector('.opts');
+shuffle([...x.o]).forEach((o,k)=>{const b=document.createElement('button');b.className='opt';b.style.background=`var(--${'abcd'[k]})`;b.textContent=o;b.onclick=()=>pick(b,o);box.appendChild(b)});
+t0=Date.now()}
+
+function pick(btn,o){
+const x=Q[i],ok=o===x.o[0];let gain=0;
+app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===x.o[0])b.classList.add('right')});
+if(ok){streak++;best=Math.max(best,streak);gain=600+Math.round(400*Math.max(0,1-(Date.now()-t0)/45000))+Math.min(streak-1,5)*100;pts+=gain}
+else{streak=0;btn.classList.add('wrong');wrong.push({n:i+1,x,mine:o})}
+beep(ok);
+document.getElementById('pts').textContent=pts;document.getElementById('st').textContent=streak;
+const fb=app.querySelector('.fb');
+fb.innerHTML=`<span>${ok?`✅ Chính xác! +${gain} điểm`:'❌ Chưa đúng. Đáp án đúng được tô xanh lá.'}</span><button class="go">${i+1<Q.length?'Câu tiếp':'Xem kết quả'}</button><p class="ex">💡 <b>Giải thích:</b> ${esc(x.e)}</p>`;
+const nx=fb.querySelector('button');nx.onclick=()=>{++i<Q.length?ask():end()};nx.focus({preventScroll:true});fb.scrollIntoView({block:'nearest'})}
+
+function end(){
+const right=Q.length-wrong.length,ten=(Math.round(right/Q.length*100)/10).toLocaleString('vi-VN');
+el(`<div class="center"><h2>${right/Q.length>=.8?'Xuất sắc':right/Q.length>=.5?'Làm tốt lắm':'Cố gắng thêm nhé'}, ${esc(name)}!</h2>
+<div class="score">${ten}/10</div><div class="stats"><div><b>${right}/${Q.length}</b>câu đúng</div><div><b>${pts}</b>điểm game</div><div><b>${best}</b>chuỗi đúng dài nhất</div></div>
+<button class="go" id="again">Chơi lại</button></div>
+<h2 style="margin-top:28px">${wrong.length?`Xem lại ${wrong.length} câu sai`:'Em không sai câu nào 🎉'}</h2>
+${wrong.map(w=>{const p=P[w.x.p];let ctx='';
+if(w.x.gap){const s=p.x.split(/(?<=[.!?])\s+/).find(s=>s.includes(`(${w.x.gap})`))||'';ctx=`<p>${esc(s).replace(`(${w.x.gap})`,'<mark>______</mark>')}</p>`}
+return `<div class="rev"><small>Câu ${w.n} · ${p.t}</small><p><b>${w.x.q}</b></p>${ctx}<p>❌ Em chọn: ${esc(w.mine)}</p><p>✅ Đáp án đúng: <b>${esc(w.x.o[0])}</b></p><p>💡 ${esc(w.x.e)}</p></div>`}).join('')}`);
+document.getElementById('again').onclick=home}
+home();
+</script>
+</body></html>
